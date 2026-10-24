@@ -14,14 +14,6 @@ export default async function ImpressumPage() {
     <>
       <PageHero title="Impressum" />
       <article className="mx-auto max-w-3xl space-y-8 px-4 py-20 text-sm leading-relaxed text-muted-foreground sm:px-6 sm:py-24 lg:px-8">
-        <div className="rounded-2xl border border-accent/30 bg-accent/[0.07] p-5 text-foreground">
-          <p className="font-medium">Hinweis zu diesem Dokument</p>
-          <p className="mt-2 text-muted-foreground">
-            Auf der bisherigen Website des Vereins war kein Impressum
-            vorhanden. Diese Seite wurde für die neue Website neu erstellt.
-          </p>
-        </div>
-
         <section>
           <h2 className="font-heading text-lg font-semibold text-foreground">
             Verantwortlich für den Inhalt

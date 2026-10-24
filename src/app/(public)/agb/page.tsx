@@ -11,18 +11,6 @@ export default function AgbPage() {
     <>
       <PageHero title="Allgemeine Geschäftsbedingungen" />
       <article className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-        <div className="mb-10 rounded-2xl border border-accent/30 bg-accent/[0.07] p-5 text-sm text-foreground">
-          <p className="font-medium">Hinweis zu diesem Dokument</p>
-          <p className="mt-2 text-muted-foreground">
-            Dieser Text wurde unverändert inhaltlich von der bisherigen Website
-            des Vereins übernommen. Einzelne Klauseln (z.&nbsp;B. zu
-            Diskussionsforen oder zur Online-Registrierung neuer Mitglieder)
-            beziehen sich auf Funktionen, die auf dieser Website aktuell nicht
-            angeboten werden. Der Verein sollte diesen Text von einer
-            fachkundigen Stelle prüfen und aktualisieren lassen.
-          </p>
-        </div>
-
         <div className="prose-legal space-y-6 text-sm leading-relaxed text-muted-foreground">
           <section>
             <h2 className="font-heading text-lg font-semibold text-foreground">
