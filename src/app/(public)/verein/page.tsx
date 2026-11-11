@@ -39,19 +39,27 @@ export default async function VereinPage() {
           <div
             className={
               verein.founder_photo_url
-                ? "grid gap-8 sm:grid-cols-[200px_1fr] sm:items-start"
+                ? "grid gap-8 sm:grid-cols-[240px_1fr] sm:items-start"
                 : "max-w-3xl"
             }
           >
             {verein.founder_photo_url && (
-              <div className="relative mx-auto aspect-square w-40 overflow-hidden rounded-full bg-muted shadow-sm ring-4 ring-background sm:w-full">
-                <Image
-                  src={verein.founder_photo_url}
-                  alt={verein.founder_name}
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <figure className="mx-auto w-full max-w-[240px] sm:mx-0">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-muted shadow-sm ring-1 ring-border">
+                  <Image
+                    src={verein.founder_photo_url}
+                    alt={verein.founder_name}
+                    fill
+                    sizes="(min-width: 640px) 240px, 240px"
+                    className="object-cover"
+                  />
+                </div>
+                {verein.founder_photo_note && (
+                  <figcaption className="mt-2 text-center text-xs text-muted-foreground sm:text-left">
+                    {verein.founder_photo_note}
+                  </figcaption>
+                )}
+              </figure>
             )}
             <div>
               <h2 className="text-2xl font-semibold text-primary">
