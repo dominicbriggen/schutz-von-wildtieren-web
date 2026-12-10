@@ -121,6 +121,8 @@ export type SpendenData = {
   online_payment_ready: boolean;
   placeholder_note: string;
   hero_image_url: string | null;
+  /** Optionale Bildunterschrift unter dem Spendenseiten-Bild. */
+  hero_image_note?: string | null;
 };
 
 export type ErfolgeIntroData = {

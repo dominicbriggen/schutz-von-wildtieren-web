@@ -131,15 +131,22 @@ export default async function UnterstuetzenPage() {
         </div>
 
         {spenden.hero_image_url && (
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-muted shadow-sm lg:aspect-auto">
-            <Image
-              src={spenden.hero_image_url}
-              alt="Schweizer Naturlandschaft"
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <figure className="lg:self-start">
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-muted shadow-sm">
+              <Image
+                src={spenden.hero_image_url}
+                alt={spenden.hero_image_note ?? "Aufbau wildtierschonender Weidezäune"}
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            {spenden.hero_image_note && (
+              <figcaption className="mt-2 text-sm text-muted-foreground">
+                {spenden.hero_image_note}
+              </figcaption>
+            )}
+          </figure>
         )}
       </section>
     </>
