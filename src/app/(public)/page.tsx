@@ -34,7 +34,9 @@ export default async function HomePage() {
     .map((s) => projectBySlug.get(s.slug))
     .filter((p): p is Project => Boolean(p));
   const latestNews = news[0] ?? null;
-  const aboutImage = projectBySlug.get("biodiversitaetsinseln")?.cover_image_url;
+  const aboutImage =
+    hero?.about_image_url ??
+    projectBySlug.get("biodiversitaetsinseln")?.cover_image_url;
 
   const introParagraphs = (hero?.intro_text ?? "").split("\n\n").filter(Boolean);
 

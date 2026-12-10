@@ -76,6 +76,9 @@ export type HomeHeroData = {
   quote: string;
   intro_title: string;
   intro_text: string;
+  /** Bild der „Über uns"-Sektion auf der Startseite. Fällt auf das Cover des
+   *  Biodiversitätsinseln-Projekts zurück, wenn nicht gesetzt. */
+  about_image_url?: string | null;
   hero_images: HeroImage[];
   primary_cta_label: string;
   primary_cta_href: string;
