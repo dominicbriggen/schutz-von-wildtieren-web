@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
-import { getErfolgeIntro, getProjects, getSuccessEntries } from "@/lib/content";
+import {
+  getErfolgeIntro,
+  getProjects,
+  getProjectStats,
+  getSuccessEntries,
+} from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Erfolge",
@@ -11,10 +16,11 @@ export const metadata: Metadata = {
 };
 
 export default async function ErfolgePage() {
-  const [intro, entries, projects] = await Promise.all([
+  const [intro, entries, projects, stats] = await Promise.all([
     getErfolgeIntro(),
     getSuccessEntries(),
     getProjects(),
+    getProjectStats(),
   ]);
 
   const byProject = new Map<string, typeof entries>();
@@ -23,6 +29,18 @@ export default async function ErfolgePage() {
     if (!byProject.has(key)) byProject.set(key, []);
     byProject.get(key)!.push(entry);
   }
+
+  // Reihenfolge der Projektgruppen folgt dem zentralen project_stats-Block –
+  // derselben Quelle, die auch Start- und Projektseite ordnet. Projekte ohne
+  // Kennzahl-Eintrag (und die Sammelgruppe „allgemein") erscheinen zuletzt.
+  const projectOrder = new Map(
+    (stats?.entries ?? []).map((e, i) => [e.slug, i])
+  );
+  const orderOf = (slug: string) =>
+    projectOrder.get(slug) ?? Number.MAX_SAFE_INTEGER;
+  const orderedGroups = Array.from(byProject.entries()).sort(
+    ([a], [b]) => orderOf(a) - orderOf(b)
+  );
 
   const projectTitle = (slug: string) =>
     projects.find((p) => p.slug === slug)?.title ?? slug;
@@ -62,7 +80,7 @@ export default async function ErfolgePage() {
           </p>
         ) : (
           <div className="space-y-14">
-            {Array.from(byProject.entries()).map(([slug, projectEntries]) => (
+            {orderedGroups.map(([slug, projectEntries]) => (
               <Reveal key={slug}>
                 <h2 className="text-xl font-semibold text-primary sm:text-2xl">
                   {projectTitle(slug)}

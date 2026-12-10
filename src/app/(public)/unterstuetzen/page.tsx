@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Mail, Phone } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Mail, Phone, QrCode } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { ProseText } from "@/components/site/prose-text";
+import { CopyButton } from "@/components/site/copy-button";
 import { getKontakt, getSpenden } from "@/lib/content";
+import { BANK_DETAILS, renderDonationQrSvg } from "@/lib/qr-bill";
 
 export const metadata: Metadata = {
   title: "Unterstützen",
   description:
-    "Unterstützen Sie den Schutz von Wildtieren mit einer Spende – gemeinnützig, steuerbefreit und transparent.",
+    "Unterstützen Sie den Schutz von Wildtieren mit einer Spende – gemeinnützig, steuerbefreit und transparent. Per Banküberweisung oder QR-Code mit TWINT.",
   alternates: { canonical: "/unterstuetzen" },
 };
 
@@ -27,6 +27,8 @@ export default async function UnterstuetzenPage() {
       </>
     );
   }
+
+  const qrSvg = renderDonationQrSvg();
 
   return (
     <>
@@ -50,43 +52,82 @@ export default async function UnterstuetzenPage() {
             </span>
           </div>
 
-          <div
-            role="status"
-            className="mt-8 rounded-2xl border border-brand/25 bg-brand/[0.06] p-6"
-          >
-            <p className="text-sm font-medium text-foreground">
-              Online-Spenden aktuell in Vorbereitung
-            </p>
+          {/* Spendenfunktion: Banküberweisung + Schweizer QR-Code (TWINT-tauglich) */}
+          <div className="mt-8 rounded-2xl border border-border/70 bg-card p-6 shadow-card sm:p-7">
+            <h2 className="text-lg font-semibold text-foreground">Jetzt spenden</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              {spenden.placeholder_note}
+              Überweisen Sie einen frei wählbaren Betrag per Banküberweisung oder
+              scannen Sie den QR-Code mit <strong className="font-medium text-foreground">TWINT</strong> oder
+              Ihrer Banking-App. Betrag und Mitteilung geben Sie dabei selbst ein.
             </p>
-            {kontakt && (
-              <div className="mt-4 flex flex-col gap-2 text-sm">
-                <a
-                  href={`mailto:${kontakt.email}`}
-                  className="flex items-center gap-2 font-medium text-primary hover:underline underline-offset-4"
-                >
-                  <Mail className="size-4" aria-hidden="true" />
-                  {kontakt.email}
-                </a>
-                {kontakt.telefon && (
-                  <a
-                    href={`tel:${kontakt.telefon.replace(/\s+/g, "")}`}
-                    className="flex items-center gap-2 font-medium text-primary hover:underline underline-offset-4"
-                  >
-                    <Phone className="size-4" aria-hidden="true" />
-                    {kontakt.telefon}
-                  </a>
-                )}
-              </div>
-            )}
-            <a
-              href={`mailto:${kontakt?.email ?? ""}`}
-              className={cn(buttonVariants({ variant: "brand" }), "mt-5")}
-            >
-              Für eine Spende kontaktieren
-            </a>
+
+            <div className="mt-6 grid gap-6 sm:grid-cols-[auto_1fr] sm:items-start">
+              {/* QR-Code */}
+              <figure className="mx-auto w-44 sm:mx-0">
+                <div
+                  className="rounded-xl border border-border/70 bg-white p-3 [&>svg]:h-auto [&>svg]:w-full"
+                  dangerouslySetInnerHTML={{ __html: qrSvg }}
+                />
+                <figcaption className="mt-2 flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
+                  <QrCode className="size-3.5" aria-hidden="true" />
+                  Mit TWINT oder Banking-App scannen
+                </figcaption>
+              </figure>
+
+              {/* Bankverbindung */}
+              <dl className="space-y-3 text-sm">
+                <div>
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    IBAN
+                  </dt>
+                  <dd className="mt-1 flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-base font-semibold text-foreground">
+                      {BANK_DETAILS.iban}
+                    </span>
+                    <CopyButton value={BANK_DETAILS.iban.replace(/\s+/g, "")} label="IBAN kopieren" />
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    Empfänger
+                  </dt>
+                  <dd className="mt-1 text-foreground">
+                    {BANK_DETAILS.name}
+                    <br />
+                    {BANK_DETAILS.strasse}, {BANK_DETAILS.plzOrt}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <p className="mt-6 border-t border-border/60 pt-4 text-xs leading-relaxed text-muted-foreground">
+              Für eine Spendenbestätigung geben Sie bei der Überweisung bitte
+              Ihren Namen und Ihre Adresse als Mitteilung an. Der Verein ist
+              gemeinnützig anerkannt – Spenden sind steuerlich abzugsfähig.
+            </p>
           </div>
+
+          {kontakt && (
+            <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+              <span>Fragen zu Ihrer Spende?</span>
+              <a
+                href={`mailto:${kontakt.email}`}
+                className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline underline-offset-4"
+              >
+                <Mail className="size-4" aria-hidden="true" />
+                {kontakt.email}
+              </a>
+              {kontakt.telefon && (
+                <a
+                  href={`tel:${kontakt.telefon.replace(/\s+/g, "")}`}
+                  className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline underline-offset-4"
+                >
+                  <Phone className="size-4" aria-hidden="true" />
+                  {kontakt.telefon}
+                </a>
+              )}
+            </p>
+          )}
         </div>
 
         {spenden.hero_image_url && (
