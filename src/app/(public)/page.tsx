@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ProjectCard } from "@/components/site/project-card";
@@ -19,6 +19,9 @@ import {
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
+
+const WEIDEZAUN_SLUG = "wildtierschonender-weidezaun";
+const WEIDEZAUN_PDF = "/warum-wildtierschonende-weidezaeune.pdf";
 
 export default async function HomePage() {
   const [hero, projects, news, stats] = await Promise.all([
@@ -104,7 +107,23 @@ export default async function HomePage() {
           </div>
           <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {mainProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <div key={project.id} className="flex flex-col">
+                <ProjectCard project={project} />
+                {project.slug === WEIDEZAUN_SLUG && (
+                  <a
+                    href={WEIDEZAUN_PDF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      buttonVariants({ variant: "brand", size: "sm" }),
+                      "mt-4 self-start"
+                    )}
+                  >
+                    <FileText className="size-4" />
+                    Merkblatt (PDF)
+                  </a>
+                )}
+              </div>
             ))}
           </div>
         </section>

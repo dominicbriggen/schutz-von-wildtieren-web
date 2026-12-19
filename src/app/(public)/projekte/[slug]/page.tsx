@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ProseText } from "@/components/site/prose-text";
@@ -45,6 +45,9 @@ const DEFAULT_HERO = {
   maxW: "lg:max-w-[560px]",
   sizes: "(min-width: 1024px) 560px, 100vw",
 };
+
+const WEIDEZAUN_SLUG = "wildtierschonender-weidezaun";
+const WEIDEZAUN_PDF = "/warum-wildtierschonende-weidezaeune.pdf";
 
 export async function generateStaticParams() {
   const supabase = createStaticClient();
@@ -171,6 +174,36 @@ export default async function ProjektDetailPage({
         <section className="border-t border-border/70 bg-secondary/20 py-16 sm:py-20">
           <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
             <ProseText text={project.body} />
+          </div>
+        </section>
+      )}
+
+      {/* ───────── Merkblatt (PDF) – nur Weidezaun-Projekt ───────── */}
+      {project.slug === WEIDEZAUN_SLUG && (
+        <section className="mx-auto max-w-3xl px-5 py-12 sm:px-6 sm:py-14 lg:px-8">
+          <div className="flex flex-col gap-5 rounded-xl border border-brand/30 bg-brand/5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div>
+              <p className="eyebrow text-brand">Merkblatt</p>
+              <h2 className="mt-2 text-lg font-semibold text-primary sm:text-xl">
+                Warum wildtierschonende Weidezäune?
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                Warum Wildtiere blau-weisse Netze mit Flatterbändern gut sehen –
+                orange und grüne dagegen kaum. Mit wissenschaftlichen Quellen.
+              </p>
+            </div>
+            <a
+              href={WEIDEZAUN_PDF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ variant: "brand", size: "lg" }),
+                "shrink-0"
+              )}
+            >
+              <FileText className="size-4" />
+              PDF öffnen
+            </a>
           </div>
         </section>
       )}
