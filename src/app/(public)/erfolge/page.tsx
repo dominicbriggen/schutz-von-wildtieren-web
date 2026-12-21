@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
 import {
@@ -107,6 +110,30 @@ export default async function ErfolgePage() {
             ))}
           </div>
         )}
+      </section>
+
+      <section className="border-t border-border/70 bg-muted/40 py-14 sm:py-16">
+        <div className="mx-auto flex max-w-4xl flex-col gap-5 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div>
+            <p className="eyebrow text-brand">Transparenz</p>
+            <h2 className="mt-2 text-lg font-semibold text-primary sm:text-xl">
+              Unsere Finanzen offen gelegt
+            </h2>
+            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              Bilanz und Erfolgsrechnung stehen als PDF direkt zum Öffnen bereit –
+              für Stiftungen und alle, die genauer hinschauen möchten.
+            </p>
+          </div>
+          <Link
+            href="/transparenz"
+            className={cn(
+              buttonVariants({ variant: "brand", size: "lg" }),
+              "shrink-0"
+            )}
+          >
+            Zur Transparenz
+          </Link>
+        </div>
       </section>
     </>
   );
