@@ -156,12 +156,12 @@ export default function MobiliarPartnerPage() {
           </div>
         </div>
 
-        <div className="relative aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:min-h-[640px]">
+        <div className="relative hidden w-full lg:block lg:h-full lg:min-h-[640px]">
           <Image
             src={HERO_IMG}
             alt="Reh mit Kitz auf einer blühenden Sommerwiese"
             fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="50vw"
             className="object-cover"
             priority
           />
@@ -228,9 +228,10 @@ export default function MobiliarPartnerPage() {
           </p>
           <Link
             href="/projekte"
-            className="inline-flex h-12 w-full items-center justify-center gap-3 border border-neutral-300 px-8 text-[0.95rem] font-medium text-neutral-900 transition hover:border-neutral-900 sm:w-auto"
+            className="inline-flex h-12 w-full items-center justify-center gap-2.5 px-8 text-[0.95rem] font-medium text-white transition hover:opacity-90 sm:w-auto"
+            style={{ backgroundColor: DARK_GREEN }}
           >
-            Folgende Projekte werden durch Sie und mit der Mobiliar unterstützt
+            Zu den Projekten
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
