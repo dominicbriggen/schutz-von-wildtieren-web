@@ -148,3 +148,24 @@ export const interestSchema = z.object({
   notes: optStr(3000),
 });
 export type InterestInput = z.infer<typeof interestSchema>;
+
+// ── Mobiliar partnership: consultation request ──────────────────────────
+export const mobiliarSchema = z.object({
+  customer_type: z.enum(["landwirt", "privat", "unternehmen"]),
+  organization: optStr(200),
+  first_name: reqStr(120),
+  last_name: reqStr(120),
+  email,
+  phone: optStr(60),
+  address: optStr(200),
+  postal_code: optStr(20),
+  city: optStr(160),
+  canton,
+  topic: optStr(3000),
+  contact_preference: z.preprocess(
+    (v) => (v == null || v === "" ? undefined : v),
+    z.enum(["telefon", "email", "egal"]).optional()
+  ),
+  notes: optStr(3000),
+});
+export type MobiliarInput = z.infer<typeof mobiliarSchema>;

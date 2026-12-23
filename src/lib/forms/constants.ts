@@ -76,6 +76,27 @@ export const PROJECT_INTEREST_OPTIONS = [
   { value: "beide", label: "Beide Projekte" },
 ] as const;
 
+// ── Mobiliar partnership: consultation request ──────────────────────────
+export const CUSTOMER_TYPES = [
+  { value: "landwirt", label: "Landwirtschaftsbetrieb" },
+  { value: "privat", label: "Privatperson" },
+  { value: "unternehmen", label: "Unternehmen / Gewerbe" },
+] as const;
+
+export const CONTACT_PREFERENCES = [
+  { value: "telefon", label: "Telefon" },
+  { value: "email", label: "E-Mail" },
+  { value: "egal", label: "Egal" },
+] as const;
+
+export const MOBILIAR_REQUEST_STATUSES = [
+  { value: "neu", label: "Neu" },
+  { value: "kontaktiert", label: "Kontaktiert" },
+  { value: "termin_vereinbart", label: "Termin vereinbart" },
+  { value: "abgeschlossen", label: "Abgeschlossen" },
+  { value: "abgelehnt", label: "Abgelehnt" },
+] as const;
+
 // ── Admin workflow statuses ─────────────────────────────────────────────
 export const SUBMISSION_STATUSES = [
   { value: "neu", label: "Neu" },

@@ -5,9 +5,16 @@ import {
   optionLabel,
   FENCE_TYPES,
   PROJECT_INTEREST_OPTIONS,
+  CUSTOMER_TYPES,
+  CONTACT_PREFERENCES,
 } from "@/lib/forms/constants";
 import { animalsSummary, fmtDate, fmtDateTime } from "@/lib/forms/format";
-import type { WildseekInput, FenceInput, InterestInput } from "@/lib/forms/schemas";
+import type {
+  WildseekInput,
+  FenceInput,
+  InterestInput,
+  MobiliarInput,
+} from "@/lib/forms/schemas";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://schutz-von-wildtieren.ch";
 
@@ -56,16 +63,20 @@ function buildNotification(
 // ── Confirmation e-mail to the submitter ────────────────────────────────
 function buildConfirmation(
   name: string,
-  variant: "report" | "interest"
+  variant: "report" | "interest" | "mobiliar"
 ): { subject: string; html: string; text: string } {
   const subject =
-    variant === "interest"
-      ? "Vielen Dank für Ihr Interesse"
-      : "Vielen Dank für Ihre Rückmeldung";
+    variant === "mobiliar"
+      ? "Ihre Anfrage für ein Beratungsgespräch"
+      : variant === "interest"
+        ? "Vielen Dank für Ihr Interesse"
+        : "Vielen Dank für Ihre Rückmeldung";
   const body =
-    variant === "interest"
-      ? "Ihre Angaben sind bei uns eingegangen. Wir melden uns bei Ihnen, sobald eine Teilnahme am entsprechenden Projekt möglich ist."
-      : "Ihre Angaben sind bei uns eingegangen und helfen uns, unsere Projekte zu dokumentieren und weiterzuentwickeln.";
+    variant === "mobiliar"
+      ? "Ihre Anfrage ist bei uns eingegangen. Die Mobiliar wird sich in Kürze bei Ihnen melden, um einen Termin für ein unverbindliches Beratungsgespräch zu vereinbaren."
+      : variant === "interest"
+        ? "Ihre Angaben sind bei uns eingegangen. Wir melden uns bei Ihnen, sobald eine Teilnahme am entsprechenden Projekt möglich ist."
+        : "Ihre Angaben sind bei uns eingegangen und helfen uns, unsere Projekte zu dokumentieren und weiterzuentwickeln.";
 
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1b2621;">
   <div style="border:1px solid #e6ddcc;padding:22px;border-radius:8px;">
@@ -84,7 +95,7 @@ async function dispatch(
   notification: { html: string; text: string },
   submitterEmail: string,
   submitterName: string,
-  confirmVariant: "report" | "interest"
+  confirmVariant: "report" | "interest" | "mobiliar"
 ): Promise<void> {
   if (!isEmailConfigured()) return;
   const confirm = buildConfirmation(submitterName, confirmVariant);
@@ -250,5 +261,47 @@ export async function sendInterestEmails(
     d.email,
     `${d.first_name} ${d.last_name}`,
     "interest"
+  );
+}
+
+// ── Mobiliar partnership: consultation request ──────────────────────────
+export async function sendMobiliarEmails(
+  d: MobiliarInput,
+  id: string,
+  createdAt: string
+): Promise<void> {
+  const fields: [string, string][] = [
+    ["Kundentyp", optionLabel(CUSTOMER_TYPES, d.customer_type)],
+    ["Betrieb / Firma", d.organization || "—"],
+    ["Name", `${d.first_name} ${d.last_name}`],
+    ["Kontakt", `${d.email}${d.phone ? ` · ${d.phone}` : ""}`],
+    [
+      "Adresse",
+      [d.address, [d.postal_code, d.city].filter(Boolean).join(" ")]
+        .filter(Boolean)
+        .join(", ") || "—",
+    ],
+    ["Kanton", cantonLabel(d.canton)],
+    [
+      "Kontakt bevorzugt",
+      d.contact_preference
+        ? optionLabel(CONTACT_PREFERENCES, d.contact_preference)
+        : "—",
+    ],
+    ["Anliegen", d.topic || "—"],
+    ["Bemerkungen", d.notes || "—"],
+    ["Datum", fmtDateTime(createdAt)],
+  ];
+  const notification = buildNotification(
+    "Neue Beratungsanfrage (Mobiliar-Partnerschaft)",
+    fields,
+    `${SITE}/admin`
+  );
+  await dispatch(
+    "Neue Beratungsanfrage (Mobiliar-Partnerschaft)",
+    notification,
+    d.email,
+    `${d.first_name} ${d.last_name}`,
+    "mobiliar"
   );
 }
