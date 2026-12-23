@@ -48,6 +48,44 @@ const SCHRITTE = [
   },
 ];
 
+// Dezente, handgezeichnet wirkende Gräser – verschiedene Längen, blasse Linien.
+function MeadowGrass({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 220 180"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <g
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M12 180 C15 128 7 104 13 60" />
+        <path d="M22 180 C24 138 17 110 28 72" />
+        <path d="M18 180 C15 140 6 116 2 86" />
+        <path d="M32 180 C35 132 28 104 37 64" />
+        <path d="M30 180 C27 142 36 118 33 90" />
+        <path d="M44 180 C47 136 40 108 50 76" />
+        <path d="M56 180 C53 146 62 122 58 96" />
+        <path d="M66 180 C69 132 62 106 72 70" />
+        <path d="M80 180 C78 148 86 126 82 100" />
+        <path d="M94 180 C97 142 90 118 99 92" />
+        <path d="M110 180 C108 152 116 132 112 108" />
+        <path d="M128 180 C131 150 124 130 133 110" />
+        <path d="M148 180 C146 156 153 140 150 120" />
+        <path d="M170 180 C173 158 167 144 175 128" />
+        {/* Samenstände / Rispen */}
+        <path d="M13 60 l-5 -7 M13 60 l5 -8 M13 60 l0 -10" />
+        <path d="M58 96 l-5 -6 M58 96 l4 -7 M58 96 l-1 -9" />
+        <path d="M99 92 l-4 -6 M99 92 l5 -6" />
+      </g>
+    </svg>
+  );
+}
+
 export default function MobiliarPartnerPage() {
   const year = new Date().getFullYear();
 
@@ -90,7 +128,7 @@ export default function MobiliarPartnerPage() {
 
           <div className="mt-14 flex items-center gap-3 border-t border-white/20 pt-6">
             <Image
-              src="/logo.png"
+              src="/brand/svw-badge-hirsch-weiss.png"
               alt="Verein Schutz von Wildtieren"
               width={44}
               height={44}
@@ -176,9 +214,11 @@ export default function MobiliarPartnerPage() {
       {/* ── Formular ─────────────────────────────────────────── */}
       <section
         id="anfrage"
-        className="scroll-mt-10 border-t border-neutral-200 bg-neutral-50/60"
+        className="relative scroll-mt-10 overflow-hidden border-t border-neutral-200 bg-neutral-50/60"
       >
-        <div className="mx-auto max-w-2xl px-5 py-20 sm:px-6 sm:py-28 lg:px-8">
+        <MeadowGrass className="pointer-events-none absolute bottom-0 left-0 hidden w-40 text-[#9db596] opacity-60 lg:block xl:w-52" />
+        <MeadowGrass className="pointer-events-none absolute bottom-0 right-0 hidden w-40 -scale-x-100 text-[#9db596] opacity-60 lg:block xl:w-52" />
+        <div className="relative z-10 mx-auto max-w-2xl px-5 py-20 sm:px-6 sm:py-28 lg:px-8">
           <div className="mb-12 text-center">
             <h2 className="text-[1.75rem] font-normal tracking-tight text-neutral-900 sm:text-[2.25rem]">
               Beratungstermin anfragen
